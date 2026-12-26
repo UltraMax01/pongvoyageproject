@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bhoibq3p8p5ar"]
+
+[ext_resource type="Texture2D" uid="uid://b0a7cv14y4yto" path="res://joker5.png" id="1_jst6n"]
+[ext_resource type="Script" uid="uid://2k2hxm0dj2oc" path="res://paddlevoyage.gd" id="2_tm3vw"]
+[ext_resource type="Texture2D" uid="uid://bw4xxg7riyxa7" path="res://joker png.png" id="3_f3uka"]
+[ext_resource type="Shader" uid="uid://d0i1cvonevato" path="res://pongbg.gdshader" id="3_tm3vw"]
+[ext_resource type="Script" uid="uid://h1vklmc5jcqp" path="res://pongvoagechild.gd" id="4_jy6vt"]
+
+[sub_resource type="Shader" id="Shader_xi21o"]
+code = "shader_type canvas_item;
+
+uniform vec4 border_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float border_width : hint_range(0.0, 20.0) = 2.0;
+
+void fragment() {
+	vec2 px = TEXTURE_PIXEL_SIZE * border_width;
+	bool is_border = UV.x < px.x || UV.x > 1.0 - px.x || UV.y < px.y || UV.y > 1.0 - px.y;
+	
+	vec4 tex = texture(TEXTURE, UV);
+	COLOR = is_border ? border_color : tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m75tk"]
+shader = SubResource("Shader_xi21o")
+shader_parameter/border_color = Color(1, 0, 0, 1)
+shader_parameter/border_width = 20.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jst6n"]
+shader = ExtResource("3_tm3vw")
+shader_parameter/border_color = Color(0, 0, 1, 1)
+shader_parameter/border_width = 20.0
+
+[node name="First scene" type="Node2D" unique_id=2079635738]
+
+[node name="jokerplay" type="Sprite2D" parent="." unique_id=1271807025]
+material = SubResource("ShaderMaterial_m75tk")
+position = Vector2(-537.75006, -57)
+scale = Vector2(0.05859378, 0.16115561)
+texture = ExtResource("1_jst6n")
+script = ExtResource("2_tm3vw")
+
+[node name="joker2" type="Sprite2D" parent="." unique_id=274616805]
+material = SubResource("ShaderMaterial_jst6n")
+position = Vector2(537, -55)
+scale = Vector2(0.052496832, 0.086714394)
+texture = ExtResource("3_f3uka")
+script = ExtResource("4_jy6vt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
