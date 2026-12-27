@@ -29,6 +29,9 @@ shader = SubResource("Shader_xi21o")
 shader_parameter/border_color = Color(1, 0, 0, 1)
 shader_parameter/border_width = 20.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xc8lc"]
+size = Vector2(647.031, 671.16)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jst6n"]
 shader = ExtResource("3_tm3vw")
 shader_parameter/border_color = Color(0, 0, 1, 1)
@@ -47,21 +50,36 @@ z_index = -5
 position = Vector2(1, -0.37501574)
 scale = Vector2(1.5756758, 1.3291075)
 texture = ExtResource("6_f3uka")
+
 [node name="jokerplay" type="Sprite2D" parent="." unique_id=1271807025]
 material = SubResource("ShaderMaterial_m75tk")
-position = Vector2(-537.75006, -57)
-scale = Vector2(0.05859378, 0.16115561)
+position = Vector2(-533.75006, -57)
+scale = Vector2(0.071093865, 0.16115561)
 texture = ExtResource("1_jst6n")
 script = ExtResource("2_tm3vw")
 
+[node name="CharacterBody2D" type="CharacterBody2D" parent="jokerplay" unique_id=1370477121]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jokerplay/CharacterBody2D" unique_id=136200785]
+position = Vector2(-3.515625, -6.1035156e-05)
+shape = SubResource("RectangleShape2D_xc8lc")
+
 [node name="joker2" type="Sprite2D" parent="." unique_id=274616805]
 material = SubResource("ShaderMaterial_jst6n")
-position = Vector2(537, -55)
-scale = Vector2(0.052496832, 0.086714394)
+position = Vector2(533.75, -55)
+scale = Vector2(0.060819454, 0.086714394)
 texture = ExtResource("3_f3uka")
 script = ExtResource("4_jy6vt")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="joker2" unique_id=1138027785]
+position = Vector2(-17551.95, -23.064209)
+scale = Vector2(1.1689329, 1.8584641)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="joker2/CharacterBody2D" unique_id=452851138]
+position = Vector2(15004.809, 6.1035156e-05)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_xc8lc")
+
 [node name="GlassSphere" type="Sprite2D" parent="." unique_id=45079623]
 position = Vector2(-12.124988, -45.374996)
 scale = Vector2(0.018833317, 0.018166672)
