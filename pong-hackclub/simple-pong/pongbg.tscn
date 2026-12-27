@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bw4xxg7riyxa7" path="res://joker png.png" id="3_f3uka"]
 [ext_resource type="Shader" uid="uid://d0i1cvonevato" path="res://pongbg.gdshader" id="3_tm3vw"]
 [ext_resource type="Script" uid="uid://h1vklmc5jcqp" path="res://pongvoagechild.gd" id="4_jy6vt"]
+[ext_resource type="Texture2D" uid="uid://y12g0dn1km5v" path="res://pong bg.jpg" id="6_f3uka"]
 
 [sub_resource type="Shader" id="Shader_xi21o"]
 code = "shader_type canvas_item;
@@ -36,6 +37,11 @@ shader_parameter/border_width = 20.0
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
 editor_draw_limits = true
 
+[node name="PongBg" type="Sprite2D" parent="." unique_id=1402128329]
+z_index = -5
+position = Vector2(1, -0.37501574)
+scale = Vector2(1.5756758, 1.3291075)
+texture = ExtResource("6_f3uka")
 [node name="jokerplay" type="Sprite2D" parent="." unique_id=1271807025]
 material = SubResource("ShaderMaterial_m75tk")
 position = Vector2(-537.75006, -57)
