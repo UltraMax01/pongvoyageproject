@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://y12g0dn1km5v" path="res://pong bg.jpg" id="6_f3uka"]
 [ext_resource type="Texture2D" uid="uid://c1ws3vaey7qpr" path="res://glass-sphere.png" id="7_j0dw8"]
 [ext_resource type="Script" uid="uid://b3ri1lmuhkorv" path="res://glass_sphere.gd" id="8_iismr"]
+[ext_resource type="Script" uid="uid://csb8843apsg87" path="res://timervoyage.gd" id="9_mfibv"]
 
 [sub_resource type="Shader" id="Shader_xi21o"]
 code = "shader_type canvas_item;
@@ -99,5 +100,13 @@ position = Vector2(-0.00012207031, 0)
 position = Vector2(6.6366577, -34.40381)
 shape = SubResource("CircleShape2D_xc8lc")
 
+[node name="Label" type="Label" parent="." unique_id=1964877733]
+light_mask = 3
+visibility_layer = 3
+offset_left = -32.0
+offset_top = -312.0
+offset_right = 49.0
+offset_bottom = -286.0
+script = ExtResource("9_mfibv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1983169583]
