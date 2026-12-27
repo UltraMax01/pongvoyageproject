@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bhoibq3p8p5ar"]
+
+[ext_resource type="Texture2D" uid="uid://b0a7cv14y4yto" path="res://joker5.png" id="1_jst6n"]
+[ext_resource type="Script" uid="uid://2k2hxm0dj2oc" path="res://paddlevoyage.gd" id="2_tm3vw"]
+[ext_resource type="Texture2D" uid="uid://bw4xxg7riyxa7" path="res://joker png.png" id="3_f3uka"]
+[ext_resource type="Shader" uid="uid://d0i1cvonevato" path="res://pongbg.gdshader" id="3_tm3vw"]
+[ext_resource type="Script" uid="uid://h1vklmc5jcqp" path="res://pongvoagechild.gd" id="4_jy6vt"]
+[ext_resource type="Texture2D" uid="uid://y12g0dn1km5v" path="res://pong bg.jpg" id="6_f3uka"]
+[ext_resource type="Texture2D" uid="uid://c1ws3vaey7qpr" path="res://glass-sphere.png" id="7_j0dw8"]
+[ext_resource type="Script" uid="uid://b3ri1lmuhkorv" path="res://glass_sphere.gd" id="8_iismr"]
+[ext_resource type="Script" uid="uid://csb8843apsg87" path="res://timervoyage.gd" id="9_mfibv"]
+
+[sub_resource type="Shader" id="Shader_xi21o"]
+code = "shader_type canvas_item;
+
+uniform vec4 border_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float border_width : hint_range(0.0, 20.0) = 2.0;
+
+void fragment() {
+	vec2 px = TEXTURE_PIXEL_SIZE * border_width;
+	bool is_border = UV.x < px.x || UV.x > 1.0 - px.x || UV.y < px.y || UV.y > 1.0 - px.y;
+	
+	vec4 tex = texture(TEXTURE, UV);
+	COLOR = is_border ? border_color : tex;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m75tk"]
+shader = SubResource("Shader_xi21o")
+shader_parameter/border_color = Color(1, 0, 0, 1)
+shader_parameter/border_width = 20.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xc8lc"]
+size = Vector2(647.031, 671.16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jst6n"]
+shader = ExtResource("3_tm3vw")
+shader_parameter/border_color = Color(0, 0, 1, 1)
+shader_parameter/border_width = 20.0
+
+[node name="First scene" type="Node2D" unique_id=2079635738]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
+editor_draw_limits = true
+
+[node name="PongBg" type="Sprite2D" parent="." unique_id=1402128329]
+z_index = -5
+position = Vector2(1, -0.37501574)
+scale = Vector2(1.5756758, 1.3291075)
+texture = ExtResource("6_f3uka")
+
+[node name="jokerplay" type="Sprite2D" parent="." unique_id=1271807025]
+material = SubResource("ShaderMaterial_m75tk")
+position = Vector2(-533.75006, -57)
+scale = Vector2(0.071093865, 0.16115561)
+texture = ExtResource("1_jst6n")
+script = ExtResource("2_tm3vw")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="jokerplay" unique_id=1370477121]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jokerplay/CharacterBody2D" unique_id=136200785]
+position = Vector2(-3.515625, -6.1035156e-05)
+shape = SubResource("RectangleShape2D_xc8lc")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="jokerplay/CharacterBody2D" unique_id=1861318529]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="jokerplay/CharacterBody2D/RigidBody2D" unique_id=1736152467]
+position = Vector2(-3.515625, -6.1035156e-05)
+shape = SubResource("RectangleShape2D_xc8lc")
+
+[node name="joker2" type="Sprite2D" parent="." unique_id=274616805]
+material = SubResource("ShaderMaterial_jst6n")
+position = Vector2(533.75, -55)
+scale = Vector2(0.060819454, 0.086714394)
+texture = ExtResource("3_f3uka")
+script = ExtResource("4_jy6vt")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="joker2" unique_id=1138027785]
+position = Vector2(-17551.95, -23.064209)
+scale = Vector2(1.1689329, 1.8584641)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="joker2/CharacterBody2D" unique_id=452851138]
+position = Vector2(15004.809, 6.1035156e-05)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_xc8lc")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="joker2/CharacterBody2D" unique_id=1643881612]
+position = Vector2(7507.68, 353.69537)
+scale = Vector2(14.06591, 6.2051826)
+collision_layer = 0
+
+[node name="CollisionShape2D22" type="CollisionShape2D" parent="joker2/CharacterBody2D/RigidBody2D" unique_id=1320603075]
+position = Vector2(532.99994, -55.99998)
+scale = Vector2(0.07109386, 0.16115557)
+shape = SubResource("RectangleShape2D_xc8lc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1983169583]
+
+[node name="GlassSphere" type="Sprite2D" parent="." unique_id=45079623]
+position = Vector2(-12.124988, -45.374996)
+scale = Vector2(0.018833317, 0.018166672)
+texture = ExtResource("7_j0dw8")
+script = ExtResource("8_iismr")
+
+[node name="Label" type="Label" parent="." unique_id=1964877733]
+light_mask = 3
+visibility_layer = 3
+offset_left = -32.0
+offset_top = -312.0
+offset_right = 49.0
+offset_bottom = -286.0
+script = ExtResource("9_mfibv")
