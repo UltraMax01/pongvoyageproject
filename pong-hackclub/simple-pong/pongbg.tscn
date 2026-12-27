@@ -6,6 +6,8 @@
 [ext_resource type="Shader" uid="uid://d0i1cvonevato" path="res://pongbg.gdshader" id="3_tm3vw"]
 [ext_resource type="Script" uid="uid://h1vklmc5jcqp" path="res://pongvoagechild.gd" id="4_jy6vt"]
 [ext_resource type="Texture2D" uid="uid://y12g0dn1km5v" path="res://pong bg.jpg" id="6_f3uka"]
+[ext_resource type="Texture2D" uid="uid://c1ws3vaey7qpr" path="res://glass-sphere.png" id="7_j0dw8"]
+[ext_resource type="Script" uid="uid://b3ri1lmuhkorv" path="res://glass_sphere.gd" id="8_iismr"]
 
 [sub_resource type="Shader" id="Shader_xi21o"]
 code = "shader_type canvas_item;
@@ -32,6 +34,9 @@ shader = ExtResource("3_tm3vw")
 shader_parameter/border_color = Color(0, 0, 1, 1)
 shader_parameter/border_width = 20.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xc8lc"]
+radius = 623.50024
+
 [node name="First scene" type="Node2D" unique_id=2079635738]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
@@ -57,5 +62,24 @@ texture = ExtResource("3_f3uka")
 script = ExtResource("4_jy6vt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
+[node name="GlassSphere" type="Sprite2D" parent="." unique_id=45079623]
+position = Vector2(-12.124988, -45.374996)
+scale = Vector2(0.018833317, 0.018166672)
+texture = ExtResource("7_j0dw8")
+script = ExtResource("8_iismr")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="GlassSphere" unique_id=964283675]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="GlassSphere/RigidBody2D" unique_id=757488271]
+position = Vector2(6.6365967, -34.40381)
+shape = SubResource("CircleShape2D_xc8lc")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="GlassSphere/RigidBody2D" unique_id=1093516771]
+position = Vector2(-0.00012207031, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GlassSphere/RigidBody2D/CharacterBody2D" unique_id=1490330166]
+position = Vector2(6.6366577, -34.40381)
+shape = SubResource("CircleShape2D_xc8lc")
+
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1983169583]
