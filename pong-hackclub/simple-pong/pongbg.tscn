@@ -33,6 +33,9 @@ shader_parameter/border_width = 20.0
 
 [node name="First scene" type="Node2D" unique_id=2079635738]
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
+editor_draw_limits = true
+
 [node name="jokerplay" type="Sprite2D" parent="." unique_id=1271807025]
 material = SubResource("ShaderMaterial_m75tk")
 position = Vector2(-537.75006, -57)
@@ -48,3 +51,5 @@ texture = ExtResource("3_f3uka")
 script = ExtResource("4_jy6vt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1126716344]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1983169583]
